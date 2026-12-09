@@ -1,0 +1,64 @@
+{
+  "runs": [
+    {
+      "run_index": 1,
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "seed": 2311,
+      "config_hash": "e201f8ac93668008bcd94ffc92e11f2cde4c12480adcea648497cad7afb24792",
+      "passed": 26,
+      "total": 40,
+      "pass_rate": 0.65
+    },
+    {
+      "run_index": 2,
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "seed": 2311,
+      "config_hash": "e201f8ac93668008bcd94ffc92e11f2cde4c12480adcea648497cad7afb24792",
+      "passed": 26,
+      "total": 40,
+      "pass_rate": 0.65
+    },
+    {
+      "run_index": 3,
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "seed": 2311,
+      "config_hash": "e201f8ac93668008bcd94ffc92e11f2cde4c12480adcea648497cad7afb24792",
+      "passed": 26,
+      "total": 40,
+      "pass_rate": 0.65
+    }
+  ],
+  "pass_at_3": 0.65,
+  "pass_all_3": 0.65,
+  "note": "In deterministic mock mode, all 3 runs produce identical outputs, so pass@3 == pass^3. Live mode across fresh workspaces is required to observe sampling variance.",
+  "drift_threshold": 0.85,
+  "weekly_alerts": [
+    {
+      "week": 1,
+      "rate": 0.94,
+      "alert": false
+    },
+    {
+      "week": 2,
+      "rate": 0.91,
+      "alert": false
+    },
+    {
+      "week": 3,
+      "rate": 0.84,
+      "alert": true
+    },
+    {
+      "week": 4,
+      "rate": 0.79,
+      "alert": true
+    }
+  ],
+  "alerted_weeks": [
+    3,
+    4
+  ]
+}

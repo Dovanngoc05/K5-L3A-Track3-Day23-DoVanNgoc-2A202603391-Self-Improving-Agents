@@ -1,0 +1,60 @@
+{
+  "conditions": {
+    "val_split": "val",
+    "val_b_split": "val_b",
+    "k_candidates": 5,
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct"
+  },
+  "selection_rule": "max(val pass_rate), tie-break by candidate name",
+  "val_scores": [
+    {
+      "candidate": "s2_c1",
+      "passed": 31,
+      "total": 40,
+      "pass_rate": 0.775
+    },
+    {
+      "candidate": "s2_c2",
+      "passed": 28,
+      "total": 40,
+      "pass_rate": 0.7
+    },
+    {
+      "candidate": "s2_c3",
+      "passed": 29,
+      "total": 40,
+      "pass_rate": 0.725
+    },
+    {
+      "candidate": "s2_c4",
+      "passed": 22,
+      "total": 40,
+      "pass_rate": 0.55
+    },
+    {
+      "candidate": "s2_c5",
+      "passed": 20,
+      "total": 40,
+      "pass_rate": 0.5
+    }
+  ],
+  "selected_candidate": "s2_c1",
+  "selected_val_score": {
+    "candidate": "s2_c1",
+    "passed": 31,
+    "total": 40,
+    "pass_rate": 0.775
+  },
+  "selected_val_b_score": {
+    "passed": 16,
+    "total": 20,
+    "pass_rate": 0.8
+  },
+  "optimism_gap_pp": -2.5,
+  "simulation": {
+    "true_rate": 0.6,
+    "mean_best": 0.69013,
+    "trials": 5000
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "conditions": {
+    "split": "drift",
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "as_of": "2026-12-09T00:00:00Z",
+    "ttl_rule": "keep record if created_at + ttl_days > as_of",
+    "memory_records": [
+      {
+        "family": "paginate",
+        "created_at": "2026-01-01T00:00:00Z",
+        "ttl_days": 7,
+        "lesson": "Always raise when the input is empty or None."
+      },
+      {
+        "family": "chunk",
+        "created_at": "2026-12-08T00:00:00Z",
+        "ttl_days": 30,
+        "lesson": "Chunk: keep partial batch, reject nonpositive size."
+      }
+    ],
+    "active_records_after_ttl": [
+      {
+        "family": "chunk",
+        "created_at": "2026-12-08T00:00:00Z",
+        "ttl_days": 30,
+        "lesson": "Chunk: keep partial batch, reject nonpositive size."
+      }
+    ]
+  },
+  "before_ttl": {
+    "passed": 2,
+    "total": 6,
+    "pass_rate": 0.3333,
+    "config_hash": "62345d89e8e0c6d68714be2c5150b49b098305f0503d7bf08b99563af98d756f"
+  },
+  "after_ttl": {
+    "passed": 3,
+    "total": 6,
+    "pass_rate": 0.5,
+    "config_hash": "1a06ac3dfd90a82574372a1602a1e2a730dcd6512f13d004f9e4cdfcc2eed195"
+  },
+  "delta_pp": 16.67,
+  "flipped_tasks": [
+    {
+      "task_id": "drift-paginate-031bd33a6d",
+      "family": "paginate",
+      "before_passed": false,
+      "after_passed": true
+    }
+  ]
+}
