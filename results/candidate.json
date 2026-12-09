@@ -1,0 +1,11 @@
+{
+  "change_type": "edit_prompt",
+  "content": "Repair the reported Python function. Preserve the function name and signature.\nReturn exactly one fenced python block containing the complete replacement function.\nPrefer a small repair which preserves the issue's contract and existing behavior.\nRead the issue, source, and visible example carefully before writing the function.\nReview boundary conditions, value types, and the result order when relevant.\nPagination must return empty past the end. Convert timestamps with timezone to UTC.\nUse Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\nKeep explicit None distinct from a missing key when combining settings.\nCheck that the repair addresses the cause in the report and preserves its other stated expectations.\nFor chunk functions, reject empty input and nonpositive size while keeping the final partial batch. For moving average functions, reject a nonpositive window or a window longer than the input (including empty input), without altering empty-input handling for pagination or config merging.\n",
+  "edited_by_human": false,
+  "hypothesis": "Prompt v0 có chỉ dẫn cụ thể cho paginate, parse_ts, round_money, normalize_name và merge_config nhưng thiếu quy tắc ca biên cho chunk và moving_average. Trên tập dev, 3 bài chunk trượt tag edge_empty và 3 bài moving_average trượt tag edge_window dù qua test visible vì không từ chối đầu vào rỗng hoặc kích thước/cửa sổ không hợp lệ.",
+  "predicted_delta_pp": 17.5,
+  "predicted_token_change_pct": 12.0,
+  "target_cluster": "chunk:edge_empty",
+  "target_file": "system_prompt.md",
+  "used_example": false
+}
